@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>DORA – Mapeamento para Fases DevSecOps (com perguntas)</title>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; margin: 16px; font-size: 11px; }
+  h1   { font-size: 15px; color: #1f497d; margin-bottom: 4px; }
+  h2   { font-size: 11px; color: #555; font-weight: normal; margin-top: 0; margin-bottom: 14px; }
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  th, td { border: 1px solid #c8d0da; vertical-align: middle; word-wrap: break-word; }
+  th { font-weight: 600; }
+  .col-art   { width: 62px; }
+  .col-title { width: 145px; }
+  .col-fase  { width: 108px; }
+  .col-just  { width: 190px; }
+
+  /* Legenda */
+  .legend { margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .leg-item { display:flex; align-items:center; gap: 4px; font-size: 10px; }
+  .leg-box  { width:14px; height:14px; border-radius:2px; }
+
+  @media print {
+    body { margin: 6mm; font-size: 9px; }
+    table { font-size: 9px; }
+    h1 { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>DORA (Reg. EU 2022/2554) — Mapeamento para Fases DevSecOps</h1>
+<h2>Cada célula identifica o campo / pergunta do dashboard que cobre aquele artigo naquela fase</h2>
+
+<div class="legend">
+  <div class="leg-item"><div class="leg-box" style="background:#5B9BD5;"></div>Planeamento (T0 / T1)</div><div class="leg-item"><div class="leg-box" style="background:#70AD47;"></div>Codificação (T2 / T3)</div><div class="leg-item"><div class="leg-box" style="background:#ED7D31;"></div>Construção (T3)</div><div class="leg-item"><div class="leg-box" style="background:#FFC000;"></div>Teste (T4)</div><div class="leg-item"><div class="leg-box" style="background:#9E3FCF;"></div>Deploy (T5)</div><div class="leg-item"><div class="leg-box" style="background:#4BACC6;"></div>Operação (T5)</div><div class="leg-item"><div class="leg-box" style="background:#FF4D4D;"></div>Monitorização (T5)</div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th class="col-art"  style="background:#1f497d;color:#fff;padding:8px;">Artigo DORA</th>
+      <th class="col-title" style="background:#1f497d;color:#fff;padding:8px;">Título / Temática</th>
+      <th style="background:#5B9BD5;color:#fff;padding:8px 4px;font-size:10px;text-align:center;">Planeamento</th><th style="background:#70AD47;color:#fff;padding:8px 4px;font-size:10px;text-align:center;">Codificação</th><th style="background:#ED7D31;color:#fff;padding:8px 4px;font-size:10px;text-align:center;">Construção</th><th style="background:#FFC000;color:#000;padding:8px 4px;font-size:10px;text-align:center;">Teste</th><th style="background:#9E3FCF;color:#fff;padding:8px 4px;font-size:10px;text-align:center;">Deploy</th><th style="background:#4BACC6;color:#fff;padding:8px 4px;font-size:10px;text-align:center;">Operação</th><th style="background:#FF4D4D;color:#fff;padding:8px 4px;font-size:10px;text-align:center;">Monitorização</th>
+      <th class="col-just"  style="background:#1f497d;color:#fff;padding:8px;">Justificação / Requisito Chave</th>
+    </tr>
+    <tr style="background:#dce6f1;">
+      <td colspan="2" style="font-size:9px;color:#666;padding:3px 8px;">Template principal →</td>
+      <td style="font-size:9px;color:#666;text-align:center;">T0 / T1</td><td style="font-size:9px;color:#666;text-align:center;">T2 / T3</td><td style="font-size:9px;color:#666;text-align:center;">T3</td><td style="font-size:9px;color:#666;text-align:center;">T4</td><td style="font-size:9px;color:#666;text-align:center;">T5</td><td style="font-size:9px;color:#666;text-align:center;">T5</td><td style="font-size:9px;color:#666;text-align:center;">T5</td>
+      <td></td>
+    </tr>
+  </thead>
+  <tbody>
+    
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 5</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Governance e Organização</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T0 · Ativação de Pilares<br>(P1–P5)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Define papéis, responsabilidades e supervisão da gestão do risco TIC pelo órgão de administração.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 6</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Framework de Gestão do Risco TIC</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T1 · dora_impact_verified<br>T1 · Riscos ICT</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · incident_response_plan_active</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · continuous_vuln_assessment_active</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Estratégia, políticas e procedimentos de risco TIC; arquitetura de referência TIC; suporte à estratégia de negócio.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 7</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Sistemas, Protocolos e Ferramentas TIC</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#ED7D31;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T3 · systems_capacity_assessed<br>T3 · patches_applied_or_planned</td><td style="background:#eef0f3;"></td><td style="background:#9E3FCF;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · pre_deploy_security_validated<br>T5 · system_hardening_completed</td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · systems_patches_current</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Sistemas TIC fiáveis, com capacidade adequada e resiliência tecnológica; atualizados e proporcionais.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 8</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Identificação</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T1 · User Stories<br>(affects_critical_system,<br>introduces_ict_risk)</td><td style="background:#70AD47;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T2 · Análise de Ameaças<br>STRIDE</td><td style="background:#ED7D31;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T3 · dependency_inventory_updated</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Inventário e classificação de ativos TIC; avaliação de risco por mudança (Art. 8(3)); dependências de terceiros (Art. 8(5)).</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 9</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Proteção e Prevenção</td>
+            <td style="background:#eef0f3;"></td><td style="background:#70AD47;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T2 · zero_trust_mutual_auth<br>T2 · zero_trust_segmentation<br>T2 · zero_trust_least_privilege</td><td style="background:#ED7D31;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T3 · owasp_guidelines_followed<br>T3 · code_review_completed<br>T3 · secrets_management_active<br>T3 · auth_mechanisms_documented</td><td style="background:#eef0f3;"></td><td style="background:#9E3FCF;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · pre_deploy_security_validated<br>T5 · system_hardening_completed<br>T5 · secrets_rotated</td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · systems_patches_current</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Políticas de segurança, gestão de acessos, criptografia, change management documentado e patches (Art. 9(4)(f)).</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 10</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Deteção</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · siem_active<br>T5 · infra_monitoring_rules_defined</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · siem_active<br>T5 · continuous_vuln_assessment_active<br>T5 · tamper_protection_active</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Mecanismos de deteção de anomalias, múltiplas camadas de controlo e monitorização de atividade.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 11</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Resposta e Recuperação</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T1 · incident_response_plan_status<br>T1 · Riscos ICT</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#FFC000;color:#000;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T4 · incident_response_tested<br>T4 · Testes de Resiliência</td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · incident_response_plan_active<br>T5 · rollback_plan_documented</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Planos de continuidade TIC, BIA, testes de recuperação incluindo cenários de ciberataque e switchover.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 12</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Políticas de Backup e Recuperação</td>
+            <td style="background:#eef0f3;"></td><td style="background:#70AD47;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T2 · backup_strategy_defined<br>T2 · redundancy_configured</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#9E3FCF;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · backup_storage_segregated</td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · backup_restore_tested<br>T5 · backup_storage_segregated</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Políticas de backup, sistemas de restauro fisicamente segregados e capacidades redundantes.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 13</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Aprendizagem e Evolução</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T1 · Riscos ICT<br>(lições aprendidas)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · post_mortem_process_defined</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · continuous_vuln_assessment_active<br>T5 · post_mortem_process_defined</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Revisões pós-incidente, lições aprendidas incorporadas no processo de risco, monitorização tecnológica e formação.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 14</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Comunicação</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T1 · notes<br>(plano de comunicação de crise)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · crisis_comms_plan_tested</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Planos de comunicação de crise para incidentes TIC; responsável pela função de media.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 15</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Harmonização de Ferramentas e Políticas TIC</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T0 · Ativação de Pilares<br>(P1–P5)</td><td style="background:#70AD47;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T2 · zero_trust_segmentation<br>T2 · zero_trust_mutual_auth</td><td style="background:#ED7D31;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T3 · auth_mechanisms_documented<br>T3 · structured_logging_active</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">RTS para segurança de redes, controlo de acesso, deteção de anomalias e continuidade.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 16</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Framework Simplificada de Risco TIC</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T0 · Ativação de Pilares<br>(P1–P5)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#FFC000;color:#000;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T4 · risk_assessments_validated</td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · incident_response_plan_active</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · siem_active</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Requisitos proporcionais para entidades menores: framework documentada, monitorização, continuidade e testes.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 17</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Processo de Gestão de Incidentes TIC</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · notification_4h_documented<br>T5 · incident_classification_defined</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · infra_monitoring_rules_defined<br>T5 · siem_active</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Processo de deteção, gestão e notificação; registos e indicadores de alerta precoce.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 18</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Classificação de Incidentes</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · incident_classification_defined<br>T5 · Registo de Incidentes<br>(classification)</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Registo de Incidentes<br>(classification)</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Critérios de classificação: clientes afetados, duração, spread geográfico, perdas de dados, impacto económico.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 19</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Reporte de Incidentes Principais</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · notification_4h_documented<br>T5 · authority_contacts_identified</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · notification_4h_tested</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Obrigação de reporte às autoridades: notificação inicial, intermédio e relatório final.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 20</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Harmonização do Conteúdo de Relatórios</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T1 · dora_impact_verified</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · authority_contacts_identified</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">RTS/ITS para templates e formulários de reporte de incidentes.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 21</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Centralização do Reporte</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T0 · Ativação Pilares P2<br>(incidentes)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Estudo de viabilidade de hub único europeu para reporte de incidentes TIC.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 22</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Feedback Supervisório</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · post_mortem_process_defined</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · post_mortem_process_defined</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Feedback das autoridades após reporte; estatísticas anuais agregadas sobre incidentes principais.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 23</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Incidentes de Pagamentos</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · incident_classification_defined<br>T5 · notification_4h_documented</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · notification_4h_tested</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Extensão das obrigações de reporte a incidentes operacionais/segurança em pagamentos.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 24</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Requisitos Gerais de Testes</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#FFC000;color:#000;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T4 · tlpt_completed_or_scheduled<br>T4 · Testes de Resiliência</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Programa abrangente de testes de resiliência operacional digital; testes anuais a sistemas críticos.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 25</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Testes de Ferramentas e Sistemas TIC</td>
+            <td style="background:#eef0f3;"></td><td style="background:#70AD47;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T3 · Scans de Pipeline<br>(SAST / SCA)</td><td style="background:#ED7D31;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T3 · Scans de Pipeline<br>(IAC / DAST)</td><td style="background:#FFC000;color:#000;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T4 · Pen Tests<br>T4 · Testes de Segurança<br>Funcionais</td><td style="background:#9E3FCF;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · post_deploy_scan_done</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Avaliações de vulnerabilidades, análises open source, testes de cenário e penetração. Art. 25(2): avaliações obrigatórias antes de qualquer deployment/redeployment.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 26</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Testes Avançados TLPT</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#FFC000;color:#000;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T4 · tlpt_applicable<br>T4 · tlpt_completed_or_scheduled</td><td style="background:#9E3FCF;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T4 · tlpt_date<br>(data de realização)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">TLPT para entidades sistémicas em sistemas de produção live; mínimo de 3 em 3 anos.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 27</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Requisitos para Testadores TLPT</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#FFC000;color:#000;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T4 · tlpt_tester_certified<br>T4 · tlpt_tester_insured</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Critérios de qualificação, certificação e seguro dos testadores externos e internos.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 28</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Princípios Gerais de Risco de Terceiros</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T1 · Inventário de Fornecedores<br>(contract_status,<br>critical_system_access)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores<br>(evaluation_status)</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Estratégia de risco TIC de terceiros, registo de contratos, due diligence e cláusulas de saída.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 29</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Avaliação do Risco de Concentração TIC</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T1 · Inventário de Fornecedores<br>T1 · Riscos ICT (pillar P4)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Análise de concentração em fornecedores; avaliação de substituibilidade e subcontratação.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 30</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Cláusulas Contratuais Chave</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T2 · SLAs de Fornecedores<br>(audit_rights,<br>incident_notification_clause)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores<br>(sla_met)</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">SLAs, direitos de auditoria, planos de contingência e cláusulas de saída nos contratos TIC.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 31</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Designação de Fornecedores TIC Críticos</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T1 · Inventário de Fornecedores<br>(critical_system_access)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Critérios e processo de designação; obrigação de filial na UE para terceiros críticos.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 32</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Estrutura do Framework de Supervisão</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T0 · Ativação Pilares P4<br>(terceiros)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Oversight Forum; composição e funções do comité de supervisão de terceiros críticos.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 33</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Tarefas do Lead Overseer</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores<br>(evaluation_status)</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Avaliação de segurança, continuidade, governação e auditoria dos fornecedores TIC críticos.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 34</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Coordenação entre Lead Overseers</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · authority_contacts_identified</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Rede de supervisão conjunta (JON) entre as três ESAs.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 35</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Poderes do Lead Overseer</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Poderes de investigação, inspeção, recomendações e coimas sobre fornecedores críticos.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 36</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Exercício de Poderes Fora da UE</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · authority_contacts_identified</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Condições para inspeções em países terceiros onde fornecedores críticos operam.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 37</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Pedido de Informação</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Poderes do Lead Overseer para solicitar documentação aos fornecedores críticos.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 38</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Investigações Gerais</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T4 · audit_trail_integrity_verified</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Poderes de acesso a registos, dados e procedimentos dos fornecedores críticos.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 39</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Inspeções</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Poderes de inspeção on-site e selagem de instalações dos fornecedores críticos.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 40</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Supervisão Contínua</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores<br>(evaluation_status)</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · continuous_vuln_assessment_active</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Equipas de exame conjuntas para supervisão contínua dos fornecedores TIC críticos.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 41</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Harmonização das Condições de Supervisão</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T0 · Ativação Pilares P4</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">RTS para composição de equipas e conteúdo de informação de supervisão.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 42</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Follow-up pelas Autoridades Competentes</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Avaliações de Fornecedores</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · authority_contacts_identified</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Acompanhamento das recomendações do Lead Overseer; suspensão ou rescisão como último recurso.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 43</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Taxas de Supervisão</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T0 · Ativação Pilares P4<br>(terceiros críticos)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Financiamento das atividades de supervisão por taxas aos fornecedores críticos.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 44</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Cooperação Internacional</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T0 · Ativação Pilares P5<br>(partilha de informação)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Acordos administrativos com autoridades de países terceiros para cooperação no risco TIC.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 45</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Partilha de Informação sobre Ameaças</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · threat_intelligence_feeds_active</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Acordos de Partilha<br>(ioc_sharing_active,<br>threat_intel_incorporated)</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Mecanismos voluntários de partilha de inteligência sobre ameaças entre entidades financeiras.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 46</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Autoridades Competentes</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T0 · Ativação Pilares<br>(identificação de autoridades)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Identificação das autoridades nacionais responsáveis pela supervisão do cumprimento do DORA.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 47</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Cooperação com NIS2</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T0 · Ativação Pilares P5</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · authority_contacts_identified</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Articulação com a Diretiva NIS2; partilha de informação com CSIRTs e pontos de contacto únicos.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 48</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Cooperação entre Autoridades</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · authority_contacts_identified</td><td style="background:#FF4D4D;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · Acordos de Partilha<br>(authority_reporting_active)</td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Troca de informação entre autoridades competentes e Lead Overseer.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 49</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Exercícios Cross-Sector</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T1 · Riscos ICT<br>(cenários de crise)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#FFC000;color:#000;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T4 · Exercícios Cross-Sector</td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · crisis_comms_plan_tested</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Exercícios de crise e comunicação cross-sector para ataques cibernéticos de grande escala.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 50</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Sanções Administrativas</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · authority_contacts_identified</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Poderes de supervisão, investigação e sanção das autoridades competentes.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 51</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Exercício do Poder Sancionatório</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · authority_contacts_identified</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Critérios para determinação do tipo e nível de sanção administrativa.</td>
+        </tr>
+        <tr style="background:#fff;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 52</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Sanções Penais</td>
+            <td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#4BACC6;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T5 · authority_contacts_identified</td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Articulação com sanções penais nacionais; coordenação com autoridades judiciais.</td>
+        </tr>
+        <tr style="background:#f9f9fb;">
+            <td style="font-weight:700;color:#1f497d;white-space:nowrap;padding:6px 8px;">Art. 58</td>
+            <td style="padding:6px 8px;font-size:10.5px;">Cláusula de Revisão</td>
+            <td style="background:#5B9BD5;color:#fff;font-size:9.5px;line-height:1.35;padding:5px 4px;vertical-align:top;white-space:normal;">T0 · Ativação de Pilares<br>(revisão 2028)</td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td><td style="background:#eef0f3;"></td>
+            <td style="font-size:9px;color:#444;padding:6px 8px;">Revisão da regulação pela Comissão Europeia em 2028; avaliação de eficácia e âmbito.</td>
+        </tr>
+  </tbody>
+</table>
+
+<p style="font-size:9px;color:#888;margin-top:10px;">
+  Gerado automaticamente em 2026-05-11 |
+  Fontes: DORA Reg. EU 2022/2554 · Dashboard Templates T0–T5
+</p>
+</body>
+</html>
