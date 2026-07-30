@@ -50,18 +50,25 @@ def submit_answers(project_id: int, req: PillarAnswersSubmitRequest, db: Session
                 answer=answer_req.answer
             ))
 
-    # Determine active pillars from answers
-    answers = db.query(PillarAnswer).filter_by(project_id=project_id).all()
+    db.commit()
+
+    # Determine active pillars from answers (join with PillarQuestion to get pillar)
+    from sqlalchemy import func
+    answers_with_pillars = db.query(PillarAnswer, PillarQuestion.pillar).join(
+        PillarQuestion, PillarAnswer.question_key == PillarQuestion.question_key
+    ).filter(PillarAnswer.project_id == project_id).all()
+
     active_pillars = set()
-    for answer in answers:
+    for answer, pillar in answers_with_pillars:
         if answer.answer:  # True means "Yes, this pillar applies"
-            pillar = answer.question_key.split("_")[0]  # P1_Q1 -> P1
             active_pillars.add(pillar)
 
-    # Update project pillar flags
-    for i in range(1, 6):
-        pillar = f"P{i}"
-        setattr(project, f"p{i}_active", pillar in active_pillars)
+    # Update project pillar flags IMMEDIATELY
+    project.p1_active = "P1" in active_pillars
+    project.p2_active = "P2" in active_pillars
+    project.p3_active = "P3" in active_pillars
+    project.p4_active = "P4" in active_pillars
+    project.p5_active = "P5" in active_pillars
 
     db.commit()
     answers = db.query(PillarAnswer).filter_by(project_id=project_id).all()
