@@ -75,15 +75,15 @@ export default function QualificationPage() {
       </div>
 
       {pillarGroups.map(group => (
-        <div key={group.pillar} className="mb-8">
-          <h2 className="text-xl font-semibold mb-4 text-blue-700">{group.pillar}</h2>
+        <div key={group.pillar} className="mb-5">
+          <h2 className="text-lg font-semibold mb-2 text-brand-800">{group.pillar}</h2>
           {group.questions.map(q => (
-            <Card key={q.question_key} className="mb-4 p-4">
-              <p className="font-medium mb-3">{q.question_text}</p>
-              <div className="flex gap-4">
+            <Card key={q.question_key} className="mb-2 px-4 py-2 flex items-center justify-between gap-4">
+              <p className="font-medium flex-1">{q.question_text}</p>
+              <div className="flex gap-2 shrink-0">
                 <button
                   onClick={() => handleAnswer(q.question_key, true)}
-                  className={`px-4 py-2 rounded font-medium transition-colors ${
+                  className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
                     answers[q.question_key] === true
                       ? 'bg-green-600 text-white'
                       : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
@@ -93,7 +93,7 @@ export default function QualificationPage() {
                 </button>
                 <button
                   onClick={() => handleAnswer(q.question_key, false)}
-                  className={`px-4 py-2 rounded font-medium transition-colors ${
+                  className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
                     answers[q.question_key] === false
                       ? 'bg-red-600 text-white'
                       : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
@@ -111,7 +111,7 @@ export default function QualificationPage() {
         <Button onClick={() => navigate(`/projects/${projectId}/checklist`)} variant="secondary" className="flex-1 py-3">
           Continuar sem Assinar
         </Button>
-        <Button onClick={handleSubmit} disabled={submitting} className="flex-1 py-3 bg-blue-600 text-white font-bold">
+        <Button onClick={handleSubmit} disabled={submitting} className="flex-1 py-3 bg-brand-600 text-gray-900 font-bold">
           {submitting ? 'A guardar...' : 'Guardar e Assinar'}
         </Button>
       </div>

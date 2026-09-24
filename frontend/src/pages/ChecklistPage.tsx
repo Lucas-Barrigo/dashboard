@@ -2,7 +2,8 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { checklistApi, projectsApi } from '../api'
 import type { ChecklistQuestionWithAnswer, Project } from '../api'
-import { Card, Badge, Spinner, Button, Modal, Input, FormField } from '../components/ui'
+import { Card, Badge, Spinner, Button, Modal, Input, FormField, LinkedText } from '../components/ui'
+import { doraUrl } from '../components/Layout'
 
 export default function ChecklistPage() {
   const { projectId } = useParams<{ projectId: string }>()
@@ -10,11 +11,12 @@ export default function ChecklistPage() {
   const [questions, setQuestions] = useState<ChecklistQuestionWithAnswer[]>([])
   const [project, setProject] = useState<Project | null>(null)
   const [loading, setLoading] = useState(true)
-  const [selectedFase, setSelectedFase] = useState('Planeamento')
+  const [selectedFase, setSelectedFase] = useState('Requisitos e Planeamento')
   const [expandedControl, setExpandedControl] = useState<number | null>(null)
   const [showSignModal, setShowSignModal] = useState(false)
   const [signedBy, setSignedBy] = useState('')
   const [signatures, setSignatures] = useState<Array<any>>([])
+  const [highlightId, setHighlightId] = useState<number | null>(null)
 
   useEffect(() => {
     const load = async () => {
@@ -36,14 +38,32 @@ export default function ChecklistPage() {
     loadSigs()
   }, [projectId])
 
-  const handleAnswer = async (questionId: number, answer: 'sim' | 'nao' | 'nao_aplicavel') => {
+  // Scroll to a referenced control once its fase is loaded
+  useEffect(() => {
+    if (highlightId === null) return
+    const el = document.getElementById(`q-${highlightId}`)
+    if (!el) return
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    const t = setTimeout(() => setHighlightId(null), 2500)
+    return () => clearTimeout(t)
+  }, [highlightId, questions])
+
+  const goToControl = async (id: number) => {
+    const all = await checklistApi.getQuestions(parseInt(projectId!))
+    const target = all.find(q => q.id === id)
+    if (!target) return
+    setSelectedFase(target.fase)
+    setHighlightId(id)
+  }
+
+  const handleAnswer = async (questionId: number, answer: 'sim' | 'nao' | 'nao_aplicavel' | 'em_curso') => {
     await checklistApi.submitAnswer(parseInt(projectId!), { question_id: questionId, answer })
     setQuestions(prev => prev.map(q => q.id === questionId ? { ...q, answer } : q))
   }
 
   if (loading) return <Spinner />
 
-  const fases = ['Planeamento', 'Codificação', 'Construção', 'Teste', 'Deploy', 'Operação', 'Monitorização']
+  const fases = ['Requisitos e Planeamento', 'Design e Arquitetura', 'Implementação', 'Testes', 'Deployment e Operações']
   const currentFaseQuestions = questions.filter(q => q.fase === selectedFase)
   const currentFaseSignature = signatures.find(s => s.fase === selectedFase)
 
@@ -71,7 +91,7 @@ export default function ChecklistPage() {
     <div className="p-6 max-w-6xl mx-auto">
       <div className="flex justify-between items-start mb-6">
         <div>
-          <h1 className="text-3xl font-bold mb-2">Checklist DORA</h1>
+          <h1 className="text-3xl font-bold mb-2">Framework DSIF</h1>
           {project?.qualification_signed_by && (
             <p className="text-sm text-gray-600">
               ✓ Qualificação assinada por <strong>{project.qualification_signed_by}</strong>
@@ -95,7 +115,7 @@ export default function ChecklistPage() {
             key={fase}
             onClick={() => setSelectedFase(fase)}
             className={`px-4 py-2 rounded whitespace-nowrap font-medium ${
-              selectedFase === fase ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'
+              selectedFase === fase ? 'bg-brand-600 text-gray-900' : 'bg-gray-200 text-gray-700'
             }`}
           >
             {fase}
@@ -108,7 +128,7 @@ export default function ChecklistPage() {
           <div className="text-sm text-green-700 mr-4">✓ Assinado por <strong>{currentFaseSignature.signed_by}</strong></div>
         ) : null}
         <Button variant="secondary" onClick={handleSave} size="sm">Guardar</Button>
-        <Button onClick={() => setShowSignModal(true)} className="bg-blue-600 text-white" size="sm">Guardar e Assinar</Button>
+        <Button onClick={() => setShowSignModal(true)} className="bg-brand-600 text-gray-900" size="sm">Guardar e Assinar</Button>
       </div>
 
       {/* Questions grouped by Pillar */}
@@ -117,31 +137,35 @@ export default function ChecklistPage() {
         if (!pillarQs.length) return null
 
         return (
-          <div key={pillar} className="mb-8">
-            <h2 className="text-lg font-semibold mb-3 flex items-center gap-2">
+          <div key={pillar} className="mb-5">
+            <h2 className="text-lg font-semibold mb-2 flex items-center gap-2">
               {pillar}
               {!pillarQs[0].pillar_active && <Badge>Pilar não ativo</Badge>}
             </h2>
 
             {pillarQs.map(q => (
-              <Card key={q.id} className={`mb-4 p-4 ${!q.pillar_active ? 'opacity-60' : ''}`}>
-                <div className="flex items-start justify-between gap-4">
+              <Card key={q.id} className={`mb-2 px-4 py-2 ${!q.pillar_active ? 'opacity-60' : ''} ${highlightId === q.id ? 'ring-2 ring-brand-500' : ''}`}>
+                <div id={`q-${q.id}`} className="flex items-center justify-between gap-4">
                   <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Badge className="bg-gray-200 text-gray-800 text-xs">{q.dora_article}</Badge>
-                      <span className="text-sm text-gray-600">{q.topic_title}</span>
+                    <div className="flex items-center gap-2 mb-1">
+                      <Badge className="bg-gray-200 text-gray-800 text-xs">Controlo {q.id}</Badge>
+                      {q.dora_article && (
+                        <a href={doraUrl(`art_${q.dora_article}`)} target="_blank" rel="noreferrer" title="Abrir artigo no EUR-Lex">
+                          <Badge className="bg-brand-100 text-brand-900 text-xs hover:bg-brand-200">Art. {q.dora_article}</Badge>
+                        </a>
+                      )}
                     </div>
-                    <p className="font-medium mb-2">{q.question_text}</p>
+                    <p className="font-medium mb-1"><LinkedText text={q.control_description} onRef={goToControl} /></p>
                     <button
                       onClick={() => setExpandedControl(expandedControl === q.id ? null : q.id)}
-                      className="text-blue-600 text-sm underline"
+                      className="text-brand-800 text-sm underline"
                     >
-                      {expandedControl === q.id ? 'Ocultar' : 'Ver'} controlo
+                      {expandedControl === q.id ? 'Ocultar' : 'Ver'} Evidência
                     </button>
-                    {expandedControl === q.id && <p className="text-sm text-gray-700 mt-2 bg-gray-50 p-2 rounded">{q.control_description}</p>}
+                    {expandedControl === q.id && <p className="text-sm text-gray-700 mt-2 bg-gray-50 p-2 rounded">{q.question_text}</p>}
                   </div>
 
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 shrink-0">
                     <button
                       onClick={() => handleAnswer(q.id, 'sim')}
                       disabled={!q.pillar_active}
@@ -169,6 +193,15 @@ export default function ChecklistPage() {
                     >
                       N/A
                     </button>
+                    <button
+                      onClick={() => handleAnswer(q.id, 'em_curso')}
+                      disabled={!q.pillar_active}
+                      className={`px-3 py-1 rounded text-sm font-medium whitespace-nowrap ${
+                        q.answer === 'em_curso' ? 'bg-amber-500 text-white' : 'bg-gray-200'
+                      } ${!q.pillar_active ? 'cursor-not-allowed opacity-50' : ''}`}
+                    >
+                      On Going
+                    </button>
                   </div>
                 </div>
               </Card>
@@ -183,7 +216,7 @@ export default function ChecklistPage() {
           <div className="text-sm text-green-700 mr-4">✓ Assinado por <strong>{currentFaseSignature.signed_by}</strong></div>
         ) : null}
         <Button variant="secondary" onClick={handleSave} size="sm">Guardar</Button>
-        <Button onClick={() => setShowSignModal(true)} className="bg-blue-600 text-white" size="sm">Guardar e Assinar</Button>
+        <Button onClick={() => setShowSignModal(true)} className="bg-brand-600 text-gray-900" size="sm">Guardar e Assinar</Button>
       </div>
 
       {showSignModal && (

@@ -2,7 +2,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { checklistApi } from '../api'
 import type { ChecklistSummary, ChecklistQuestionWithAnswer } from '../api'
-import { Card, Spinner, Button, Badge, ScoreRing } from '../components/ui'
+import { Card, Spinner, Button, Badge, ScoreRing, LinkedText } from '../components/ui'
 
 export default function SummaryPage() {
   const { projectId } = useParams<{ projectId: string }>()
@@ -29,16 +29,18 @@ export default function SummaryPage() {
   if (!summary) return <div>Erro ao carregar summary</div>
 
   const overallPercent = summary.total > 0 ? Math.round((summary.answered / summary.total) * 100) : 0
-  // Conformidade = controlos conformes (Sim) sobre os aplicáveis (Sim + Não); N/A excluído
-  const applicable = summary.sim + summary.nao
+  // Conformidade = controlos conformes (Sim) sobre os aplicáveis (Sim + Não + On Going); N/A excluído
+  const applicable = summary.sim + summary.nao + summary.em_curso
   const compliancePercent = applicable > 0 ? Math.round((summary.sim / applicable) * 100) : 0
 
   // Non-compliant items: answered "Não" on an active pillar
   const gaps = questions.filter(q => q.pillar_active && q.answer === 'nao')
   // Unanswered items on active pillars
   const unanswered = questions.filter(q => q.pillar_active && q.answer === null)
+  // In-progress items: answered "On Going" — shown as warnings
+  const ongoing = questions.filter(q => q.pillar_active && q.answer === 'em_curso')
 
-  const fases = ['Planeamento', 'Codificação', 'Construção', 'Teste', 'Deploy', 'Operação', 'Monitorização']
+  const fases = ['Requisitos e Planeamento', 'Design e Arquitetura', 'Implementação', 'Testes', 'Deployment e Operações']
   const gapsByFase = fases
     .map(fase => ({ fase, items: gaps.filter(g => g.fase === fase) }))
     .filter(g => g.items.length > 0)
@@ -60,14 +62,14 @@ export default function SummaryPage() {
             <ScoreRing score={compliancePercent} size={96} />
             <p className="text-xs text-gray-500 mt-1 font-medium">Conformidade</p>
           </div>
-          <div className="grid grid-cols-4 gap-6 flex-1">
+          <div className="grid grid-cols-5 gap-6 flex-1">
             <div>
               <p className="text-gray-600 text-sm">Total</p>
               <p className="text-3xl font-bold">{summary.total}</p>
             </div>
             <div>
               <p className="text-gray-600 text-sm">Respondidas</p>
-              <p className="text-3xl font-bold text-blue-600">{summary.answered}</p>
+              <p className="text-3xl font-bold text-brand-800">{summary.answered}</p>
               <p className="text-sm text-gray-500">{overallPercent}%</p>
             </div>
             <div>
@@ -78,12 +80,16 @@ export default function SummaryPage() {
               <p className="text-gray-600 text-sm">Em falta (Não)</p>
               <p className="text-3xl font-bold text-red-600">{summary.nao}</p>
             </div>
+            <div>
+              <p className="text-gray-600 text-sm">On Going</p>
+              <p className="text-3xl font-bold text-amber-500">{summary.em_curso}</p>
+            </div>
           </div>
         </div>
       </Card>
 
       {/* Gaps / Warnings */}
-      {(gaps.length > 0 || unanswered.length > 0) && (
+      {(gaps.length > 0 || unanswered.length > 0 || ongoing.length > 0) && (
         <Card className="mb-8 border-red-200">
           <button
             onClick={() => setShowGaps(v => !v)}
@@ -97,6 +103,7 @@ export default function SummaryPage() {
                 </h2>
                 <p className="text-sm text-gray-500">
                   Respostas "Não" em pilares ativos
+                  {ongoing.length > 0 && ` · ${ongoing.length} on going`}
                   {unanswered.length > 0 && ` · ${unanswered.length} por responder`}
                 </p>
               </div>
@@ -115,7 +122,7 @@ export default function SummaryPage() {
                         <Badge className="bg-red-100 text-red-800 text-xs shrink-0">{q.dora_article}</Badge>
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-gray-800">{q.topic_title}</p>
-                          <p className="text-sm text-gray-600">{q.question_text}</p>
+                          <p className="text-sm text-gray-600"><LinkedText text={q.control_description} /></p>
                         </div>
                         <Badge className="bg-gray-100 text-gray-600 text-xs shrink-0 ml-auto">{q.pillar}</Badge>
                       </div>
@@ -123,6 +130,24 @@ export default function SummaryPage() {
                   </div>
                 </div>
               ))}
+
+              {ongoing.length > 0 && (
+                <div>
+                  <h3 className="text-sm font-semibold text-amber-700 mb-2">On Going</h3>
+                  <div className="space-y-2">
+                    {ongoing.map(q => (
+                      <div key={q.id} className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-lg p-3">
+                        <Badge className="bg-amber-100 text-amber-800 text-xs shrink-0">{q.dora_article}</Badge>
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-gray-800">{q.topic_title}</p>
+                          <p className="text-sm text-gray-600"><LinkedText text={q.control_description} /></p>
+                        </div>
+                        <Badge className="bg-gray-100 text-gray-600 text-xs shrink-0 ml-auto">{q.fase}</Badge>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {unanswered.length > 0 && (
                 <div>
@@ -133,7 +158,7 @@ export default function SummaryPage() {
                         <Badge className="bg-yellow-100 text-yellow-800 text-xs shrink-0">{q.dora_article}</Badge>
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-gray-800">{q.topic_title}</p>
-                          <p className="text-sm text-gray-600">{q.question_text}</p>
+                          <p className="text-sm text-gray-600"><LinkedText text={q.control_description} /></p>
                         </div>
                         <Badge className="bg-gray-100 text-gray-600 text-xs shrink-0 ml-auto">{q.fase}</Badge>
                       </div>
@@ -157,7 +182,7 @@ export default function SummaryPage() {
                 {p.answered} / {p.total}
               </p>
               <p className="text-xs text-gray-500 mt-1">
-                Sim: {p.sim} | Não: {p.nao} | N/A: {p.nao_aplicavel}
+                Sim: {p.sim} | Não: {p.nao} | N/A: {p.nao_aplicavel} | On Going: {p.em_curso}
               </p>
             </Card>
           ))}
@@ -175,11 +200,11 @@ export default function SummaryPage() {
                 <div className="flex justify-between items-center">
                   <p className="font-medium">{f.fase}</p>
                   <p className="text-sm text-gray-600">
-                    {f.answered} / {f.total} ({pct}%){f.nao > 0 && <span className="text-red-600 ml-2">· {f.nao} em falta</span>}
+                    {f.answered} / {f.total} ({pct}%){f.nao > 0 && <span className="text-red-600 ml-2">· {f.nao} em falta</span>}{f.em_curso > 0 && <span className="text-amber-600 ml-2">· {f.em_curso} on going</span>}
                   </p>
                 </div>
                 <div className="h-2 bg-gray-200 rounded mt-2 overflow-hidden">
-                  <div className="h-full bg-blue-600" style={{ width: `${pct}%` }} />
+                  <div className="h-full bg-brand-600" style={{ width: `${pct}%` }} />
                 </div>
               </Card>
             )

@@ -3,8 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from database import engine, Base, SessionLocal
 from routers import projects, qualification, checklist
-from models import PillarQuestion, ChecklistQuestion
-from seed_questions import CHECKLIST_QUESTIONS
+from models import PillarQuestion
 
 Base.metadata.create_all(bind=engine)
 
@@ -35,23 +34,6 @@ def _seed():
             if not db.query(PillarQuestion).filter_by(question_key=qk).first():
                 db.add(PillarQuestion(question_key=qk, pillar=p, question_text=qt, sort_order=so))
 
-        # Seed checklist questions (94 from Excel)
-        for i, q_dict in enumerate(CHECKLIST_QUESTIONS, 1):
-            if not db.query(ChecklistQuestion).filter_by(
-                dora_article=q_dict["dora_article"],
-                fase=q_dict["fase"],
-                pillar=q_dict["pillar"]
-            ).first():
-                db.add(ChecklistQuestion(
-                    fase=q_dict["fase"],
-                    pillar=q_dict["pillar"],
-                    dora_article=q_dict["dora_article"],
-                    topic_title=q_dict["topic_title"],
-                    control_description=q_dict["control_description"],
-                    question_text=q_dict["question_text"],
-                    sort_order=i,
-                ))
-
         db.commit()
     finally:
         db.close()
@@ -60,7 +42,7 @@ def _seed():
 _seed()
 
 app = FastAPI(
-    title="DORA Compliance Checklist",
+    title="DORA Compliance Framework",
     version="2.0.0",
     description="Pure checklist application for DORA (EU 2022/2554) compliance",
 )

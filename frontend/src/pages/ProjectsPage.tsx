@@ -61,7 +61,7 @@ export default function ProjectsPage() {
                       <span
                         key={pk}
                         className={`text-xs px-2 py-0.5 rounded-full font-medium ${
-                          active ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-100 text-gray-400'
+                          active ? 'bg-brand-100 text-brand-800' : 'bg-gray-100 text-gray-400'
                         }`}
                       >
                         {pk.toUpperCase()}

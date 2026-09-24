@@ -83,12 +83,12 @@ class ChecklistQuestionOut(ORMModel):
 
 class ChecklistQuestionWithAnswerOut(ChecklistQuestionOut):
     pillar_active:   bool  # whether the pillar is active for this project
-    answer:          Optional[str]  # 'sim', 'nao', 'nao_aplicavel', or null
+    answer:          Optional[str]  # 'sim', 'nao', 'nao_aplicavel', 'em_curso', or null
 
 
 class ChecklistAnswerSubmit(BaseModel):
     question_id: int
-    answer:      Optional[str]  # 'sim', 'nao', 'nao_aplicavel'
+    answer:      Optional[str]  # 'sim', 'nao', 'nao_aplicavel', 'em_curso'
     comment:     Optional[str] = None
     answered_by: Optional[str] = None
 
@@ -110,6 +110,7 @@ class ChecklistSummaryByPillar(BaseModel):
     sim:        int
     nao:        int
     nao_aplicavel: int
+    em_curso: int
 
 
 class ChecklistSummaryByFase(BaseModel):
@@ -119,6 +120,7 @@ class ChecklistSummaryByFase(BaseModel):
     sim:        int
     nao:        int
     nao_aplicavel: int
+    em_curso: int
 
 
 class ChecklistSummary(BaseModel):
@@ -127,6 +129,7 @@ class ChecklistSummary(BaseModel):
     sim:             int
     nao:             int
     nao_aplicavel:   int
+    em_curso:        int
     by_pillar:       List[ChecklistSummaryByPillar]
     by_fase:         List[ChecklistSummaryByFase]
 

@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+@theme {
+  --color-brand-50: #effff9;
+  --color-brand-100: #d6fff2;
+  --color-brand-200: #97ffe2;
+  --color-brand-300: #74f0ca;
+  --color-brand-400: #51e1b1;
+  --color-brand-500: #2dd299;
+  --color-brand-600: #0ac380;
+  /* ponytail: 700-900 derived darker so text on white stays readable */
+  --color-brand-700: #089c66;
+  --color-brand-800: #06754d;
+  --color-brand-900: #044e33;
+}

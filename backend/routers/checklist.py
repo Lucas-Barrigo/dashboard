@@ -125,6 +125,7 @@ def get_summary(project_id: int, db: Session = Depends(get_db)):
     sim = sum(1 for q in relevant_questions if answer_map.get(q.id) == "sim")
     nao = sum(1 for q in relevant_questions if answer_map.get(q.id) == "nao")
     nao_aplicavel = sum(1 for q in relevant_questions if answer_map.get(q.id) == "nao_aplicavel")
+    em_curso = sum(1 for q in relevant_questions if answer_map.get(q.id) == "em_curso")
 
     # By pillar
     by_pillar = []
@@ -134,6 +135,7 @@ def get_summary(project_id: int, db: Session = Depends(get_db)):
         pillar_sim = sum(1 for q in pillar_questions if answer_map.get(q.id) == "sim")
         pillar_nao = sum(1 for q in pillar_questions if answer_map.get(q.id) == "nao")
         pillar_nao_aplicavel = sum(1 for q in pillar_questions if answer_map.get(q.id) == "nao_aplicavel")
+        pillar_em_curso = sum(1 for q in pillar_questions if answer_map.get(q.id) == "em_curso")
 
         if pillar_questions:  # only include if there are questions
             by_pillar.append(ChecklistSummaryByPillar(
@@ -142,18 +144,20 @@ def get_summary(project_id: int, db: Session = Depends(get_db)):
                 answered=pillar_answered,
                 sim=pillar_sim,
                 nao=pillar_nao,
-                nao_aplicavel=pillar_nao_aplicavel
+                nao_aplicavel=pillar_nao_aplicavel,
+                em_curso=pillar_em_curso
             ))
 
     # By fase
     by_fase = []
-    fases = ["Planeamento", "Codificação", "Construção", "Teste", "Deploy", "Operação", "Monitorização"]
+    fases = ["Requisitos e Planeamento", "Design e Arquitetura", "Implementação", "Testes", "Deployment e Operações"]
     for fase in fases:
         fase_questions = [q for q in relevant_questions if q.fase == fase]
         fase_answered = sum(1 for q in fase_questions if q.id in answer_map and answer_map[q.id])
         fase_sim = sum(1 for q in fase_questions if answer_map.get(q.id) == "sim")
         fase_nao = sum(1 for q in fase_questions if answer_map.get(q.id) == "nao")
         fase_nao_aplicavel = sum(1 for q in fase_questions if answer_map.get(q.id) == "nao_aplicavel")
+        fase_em_curso = sum(1 for q in fase_questions if answer_map.get(q.id) == "em_curso")
 
         if fase_questions:
             by_fase.append(ChecklistSummaryByFase(
@@ -162,7 +166,8 @@ def get_summary(project_id: int, db: Session = Depends(get_db)):
                 answered=fase_answered,
                 sim=fase_sim,
                 nao=fase_nao,
-                nao_aplicavel=fase_nao_aplicavel
+                nao_aplicavel=fase_nao_aplicavel,
+                em_curso=fase_em_curso
             ))
 
     return ChecklistSummary(
@@ -171,6 +176,7 @@ def get_summary(project_id: int, db: Session = Depends(get_db)):
         sim=sim,
         nao=nao,
         nao_aplicavel=nao_aplicavel,
+        em_curso=em_curso,
         by_pillar=by_pillar,
         by_fase=by_fase
     )

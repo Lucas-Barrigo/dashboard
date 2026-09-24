@@ -51,14 +51,14 @@ export interface ChecklistQuestion {
 
 export interface ChecklistQuestionWithAnswer extends ChecklistQuestion {
   pillar_active: boolean
-  answer: 'sim' | 'nao' | 'nao_aplicavel' | null
+  answer: 'sim' | 'nao' | 'nao_aplicavel' | 'em_curso' | null
 }
 
 export interface ChecklistAnswer {
   id: number
   project_id: number
   question_id: number
-  answer: 'sim' | 'nao' | 'nao_aplicavel' | null
+  answer: 'sim' | 'nao' | 'nao_aplicavel' | 'em_curso' | null
   comment: string | null
   answered_by: string | null
   answered_at: string
@@ -70,8 +70,9 @@ export interface ChecklistSummary {
   sim: number
   nao: number
   nao_aplicavel: number
-  by_pillar: Array<{ pillar: string; total: number; answered: number; sim: number; nao: number; nao_aplicavel: number }>
-  by_fase: Array<{ fase: string; total: number; answered: number; sim: number; nao: number; nao_aplicavel: number }>
+  em_curso: number
+  by_pillar: Array<{ pillar: string; total: number; answered: number; sim: number; nao: number; nao_aplicavel: number; em_curso: number }>
+  by_fase: Array<{ fase: string; total: number; answered: number; sim: number; nao: number; nao_aplicavel: number; em_curso: number }>
 }
 
 // Projects API
@@ -102,7 +103,7 @@ export const checklistApi = {
     const qs = params.toString() ? `?${params.toString()}` : ''
     return api.get<ChecklistQuestionWithAnswer[]>(`/projects/${projectId}/checklist${qs}`).then(r => r.data)
   },
-  submitAnswer: (projectId: number, answer: { question_id: number; answer: 'sim' | 'nao' | 'nao_aplicavel' | null; comment?: string; answered_by?: string }) =>
+  submitAnswer: (projectId: number, answer: { question_id: number; answer: 'sim' | 'nao' | 'nao_aplicavel' | 'em_curso' | null; comment?: string; answered_by?: string }) =>
     api.post<ChecklistAnswer>(`/projects/${projectId}/checklist/answers`, answer).then(r => r.data),
   getSummary: (projectId: number) => api.get<ChecklistSummary>(`/projects/${projectId}/checklist/summary`).then(r => r.data),
   getSignatures: (projectId: number) => api.get<any[]>(`/projects/${projectId}/checklist/signatures`).then(r => r.data),

@@ -47,7 +47,7 @@ export function CardHeader({ title, action }: { title: string; action?: React.Re
 type Variant = 'primary' | 'secondary' | 'danger' | 'ghost'
 
 const variantCls: Record<Variant, string> = {
-  primary: 'bg-indigo-600 text-white hover:bg-indigo-700',
+  primary: 'bg-brand-600 text-gray-900 hover:bg-brand-700',
   secondary: 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50',
   danger: 'bg-red-600 text-white hover:bg-red-700',
   ghost: 'text-gray-500 hover:text-gray-800 hover:bg-gray-100',
@@ -89,7 +89,7 @@ export function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
       {...props}
-      className={`w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 ${props.className ?? ''}`}
+      className={`w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 ${props.className ?? ''}`}
     />
   )
 }
@@ -99,7 +99,7 @@ export function Textarea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement
     <textarea
       rows={3}
       {...props}
-      className={`w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 ${props.className ?? ''}`}
+      className={`w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 ${props.className ?? ''}`}
     />
   )
 }
@@ -108,7 +108,7 @@ export function Select(props: React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <select
       {...props}
-      className={`w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white ${props.className ?? ''}`}
+      className={`w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white ${props.className ?? ''}`}
     />
   )
 }
@@ -128,7 +128,7 @@ export function Checkbox({
         type="checkbox"
         checked={checked}
         onChange={e => onChange(e.target.checked)}
-        className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+        className="h-4 w-4 rounded border-gray-300 text-brand-800 focus:ring-brand-500"
       />
       <span className="text-sm text-gray-700">{label}</span>
     </label>
@@ -182,7 +182,7 @@ export function Empty({ message }: { message: string }) {
 export function Spinner() {
   return (
     <div className="flex justify-center py-12">
-      <div className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand-200 border-t-brand-600" />
     </div>
   )
 }
@@ -239,5 +239,23 @@ export function Modal({
         <div className="px-6 py-5">{children}</div>
       </div>
     </div>
+  )
+}
+
+// Renders control text, turning "[label](#q<id>)" into a link to another control.
+// ponytail: refs use checklist_questions.id, which follows Excel row order in rebuild_from_excel.py
+export function LinkedText({ text, onRef }: { text: string; onRef?: (id: number) => void }) {
+  const parts = text.split(/\[([^\]]+)\]\(#q(\d+)\)/)
+  return (
+    <>
+      {parts.map((p, i) => {
+        if (i % 3 === 0) return p
+        if (i % 3 === 2) return null
+        const id = parseInt(parts[i + 1])
+        return onRef
+          ? <button key={i} type="button" onClick={() => onRef(id)} className="text-brand-800 underline hover:text-brand-900">{p}</button>
+          : <span key={i}>{p}</span>
+      })}
+    </>
   )
 }

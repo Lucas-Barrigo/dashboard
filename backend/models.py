@@ -76,7 +76,7 @@ class ChecklistAnswer(Base):
     __tablename__ = "checklist_answers"
     __table_args__ = (
         UniqueConstraint("project_id", "question_id", name="uq_checklist_answer"),
-        CheckConstraint("answer IN ('sim', 'nao', 'nao_aplicavel')", name="ck_answer_enum"),
+        CheckConstraint("answer IN ('sim', 'nao', 'nao_aplicavel', 'em_curso')", name="ck_answer_enum"),
     )
 
     id:          Mapped[int] = mapped_column(primary_key=True)
