@@ -97,3 +97,14 @@ class ChecklistSignature(Base):
     signed_by:  Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     signed_at:  Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
 
+
+
+class ControlFeedback(Base):
+    __tablename__ = "control_feedback"
+
+    id:          Mapped[int] = mapped_column(primary_key=True)
+    project_id:  Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    question_id: Mapped[int] = mapped_column(ForeignKey("checklist_questions.id"), nullable=False)
+    category:    Mapped[str] = mapped_column(String(100), nullable=False)
+    comment:     Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    created_at:  Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)

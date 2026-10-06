@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import Optional, List
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ORMModel(BaseModel):
@@ -146,3 +146,24 @@ class ChecklistSignatureOut(ORMModel):
 class ChecklistSignRequest(BaseModel):
     fase: str
     signed_by: str
+
+
+class ControlFeedbackSubmit(BaseModel):
+    question_id: int
+    category: str = Field(min_length=1, max_length=100)
+    comment: Optional[str] = None
+
+
+class ControlFeedbackOut(ORMModel):
+    id: int
+    project_id: int
+    question_id: int
+    category: str
+    comment: Optional[str]
+    created_at: datetime
+
+
+class ControlFeedbackListOut(ControlFeedbackOut):
+    project_name: str
+    fase: str
+    control_description: str

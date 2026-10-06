@@ -1,4 +1,5 @@
 import React from 'react'
+import { GlossaryText } from './Glossary'
 
 // ── Badge ─────────────────────────────────────────────────────────────────
 
@@ -249,7 +250,7 @@ export function LinkedText({ text, onRef }: { text: string; onRef?: (id: number)
   return (
     <>
       {parts.map((p, i) => {
-        if (i % 3 === 0) return p
+        if (i % 3 === 0) return <GlossaryText key={i} text={p} />
         if (i % 3 === 2) return null
         const id = parseInt(parts[i + 1])
         return onRef

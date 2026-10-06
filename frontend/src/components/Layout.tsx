@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useState } from 'react'
-import { LayoutDashboard, ChevronRight, BookOpen } from 'lucide-react'
+import { LayoutDashboard, ChevronRight, BookOpen, MessageSquare, BookA } from 'lucide-react'
+import { useGlossary } from './Glossary'
 
 // EUR-Lex anchors: #tit_1 (start), #art_N (article N)
 export const doraUrl = (anchor = 'tit_1') =>
@@ -8,6 +9,7 @@ export const doraUrl = (anchor = 'tit_1') =>
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const loc = useLocation()
+  const openGlossary = useGlossary()
 
   return (
     <div className="min-h-screen bg-gray-50 flex">
@@ -21,6 +23,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <NavLink to="/" icon={<LayoutDashboard size={15} />} active={loc.pathname === '/'}>
             Projects
           </NavLink>
+          <NavLink to="/feedback" icon={<MessageSquare size={15} />} active={loc.pathname === '/feedback'}>
+            Feedbacks
+          </NavLink>
+          <button
+            type="button"
+            onClick={() => openGlossary()}
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+          >
+            <BookA size={15} />
+            Glossário
+          </button>
         </nav>
         <DoraLinks />
         <div className="px-4 py-3 border-t border-gray-100 text-xs text-gray-400">EU Reg 2022/2554</div>

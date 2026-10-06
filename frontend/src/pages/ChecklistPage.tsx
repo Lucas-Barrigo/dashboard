@@ -1,9 +1,19 @@
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { checklistApi, projectsApi } from '../api'
 import type { ChecklistQuestionWithAnswer, Project } from '../api'
-import { Card, Badge, Spinner, Button, Modal, Input, FormField, LinkedText } from '../components/ui'
+import { Card, Badge, Spinner, Button, Modal, Input, Textarea, FormField, LinkedText } from '../components/ui'
 import { doraUrl } from '../components/Layout'
+
+const FEEDBACK_OPTIONS = [
+  'Controlo de difícil interpretação',
+  'Evidência pouco clara ou difícil de obter',
+  'Controlo não se aplica a este contexto',
+  'Controlo redundante ou duplicado',
+  'Fase do ciclo de vida inadequada',
+  'Sugestão de melhoria',
+  'Outro',
+]
 
 export default function ChecklistPage() {
   const { projectId } = useParams<{ projectId: string }>()
@@ -17,6 +27,11 @@ export default function ChecklistPage() {
   const [signedBy, setSignedBy] = useState('')
   const [signatures, setSignatures] = useState<Array<any>>([])
   const [highlightId, setHighlightId] = useState<number | null>(null)
+  const [searchParams] = useSearchParams()
+  const [feedbackFor, setFeedbackFor] = useState<ChecklistQuestionWithAnswer | null>(null)
+  const [feedbackCategory, setFeedbackCategory] = useState('')
+  const [feedbackComment, setFeedbackComment] = useState('')
+  const [feedbackSent, setFeedbackSent] = useState(false)
 
   useEffect(() => {
     const load = async () => {
@@ -54,6 +69,29 @@ export default function ChecklistPage() {
     if (!target) return
     setSelectedFase(target.fase)
     setHighlightId(id)
+  }
+
+  // Deep link from Summary: ?control=<id>
+  useEffect(() => {
+    const id = Number(searchParams.get('control'))
+    if (id) goToControl(id)
+  }, [searchParams])
+
+  const openFeedback = (q: ChecklistQuestionWithAnswer) => {
+    setFeedbackFor(q)
+    setFeedbackCategory('')
+    setFeedbackComment('')
+    setFeedbackSent(false)
+  }
+
+  const handleSendFeedback = async () => {
+    if (!feedbackFor) return
+    await checklistApi.sendFeedback(parseInt(projectId!), {
+      question_id: feedbackFor.id,
+      category: feedbackCategory,
+      comment: feedbackComment.trim() || undefined,
+    })
+    setFeedbackSent(true)
   }
 
   const handleAnswer = async (questionId: number, answer: 'sim' | 'nao' | 'nao_aplicavel' | 'em_curso') => {
@@ -162,7 +200,10 @@ export default function ChecklistPage() {
                     >
                       {expandedControl === q.id ? 'Ocultar' : 'Ver'} Evidência
                     </button>
-                    {expandedControl === q.id && <p className="text-sm text-gray-700 mt-2 bg-gray-50 p-2 rounded">{q.question_text}</p>}
+                    <button onClick={() => openFeedback(q)} className="text-gray-500 text-sm underline ml-4">
+                      Feedback
+                    </button>
+                    {expandedControl === q.id && <p className="text-sm text-gray-700 mt-2 bg-gray-50 p-2 rounded"><LinkedText text={q.question_text} /></p>}
                   </div>
 
                   <div className="flex gap-2 shrink-0">
@@ -210,7 +251,7 @@ export default function ChecklistPage() {
         )
       })}
 
-      {/* Bottom action bar — repeats save/sign at the end of the phase */}
+      {/* Bottom action bar - repeats save/sign at the end of the phase */}
       <div className="flex justify-end items-center gap-3 mt-4 mb-8 border-t pt-6">
         {currentFaseSignature ? (
           <div className="text-sm text-green-700 mr-4">✓ Assinado por <strong>{currentFaseSignature.signed_by}</strong></div>
@@ -240,6 +281,50 @@ export default function ChecklistPage() {
               </Button>
             </div>
           </div>
+        </Modal>
+      )}
+
+      {feedbackFor && (
+        <Modal title={`Feedback - Controlo ${feedbackFor.id}`} onClose={() => setFeedbackFor(null)}>
+          {feedbackSent ? (
+            <div className="space-y-4">
+              <p className="text-green-700">Obrigado! O seu feedback foi registado.</p>
+              <div className="flex justify-end">
+                <Button onClick={() => setFeedbackFor(null)}>Fechar</Button>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <p className="text-sm text-gray-600">{feedbackFor.control_description}</p>
+              <FormField label="Tipo de feedback *">
+                <div className="space-y-1">
+                  {FEEDBACK_OPTIONS.map(opt => (
+                    <label key={opt} className="flex items-center gap-2 text-sm cursor-pointer">
+                      <input
+                        type="radio"
+                        name="feedback-category"
+                        value={opt}
+                        checked={feedbackCategory === opt}
+                        onChange={() => setFeedbackCategory(opt)}
+                      />
+                      {opt}
+                    </label>
+                  ))}
+                </div>
+              </FormField>
+              <FormField label="Comentário">
+                <Textarea
+                  value={feedbackComment}
+                  onChange={e => setFeedbackComment(e.target.value)}
+                  placeholder="Descreva o problema ou sugestão (opcional)"
+                />
+              </FormField>
+              <div className="flex justify-end gap-2 pt-2">
+                <Button variant="secondary" onClick={() => setFeedbackFor(null)}>Cancelar</Button>
+                <Button onClick={handleSendFeedback} disabled={!feedbackCategory}>Enviar</Button>
+              </div>
+            </div>
+          )}
         </Modal>
       )}
     </div>

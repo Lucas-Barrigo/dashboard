@@ -108,6 +108,21 @@ export const checklistApi = {
   getSummary: (projectId: number) => api.get<ChecklistSummary>(`/projects/${projectId}/checklist/summary`).then(r => r.data),
   getSignatures: (projectId: number) => api.get<any[]>(`/projects/${projectId}/checklist/signatures`).then(r => r.data),
   sign: (projectId: number, fase: string, signedBy: string) => api.post(`/projects/${projectId}/checklist/sign`, { fase, signed_by: signedBy }).then(r => r.data),
+  sendFeedback: (projectId: number, feedback: { question_id: number; category: string; comment?: string }) =>
+    api.post(`/projects/${projectId}/checklist/feedback`, feedback).then(r => r.data),
+  listFeedback: () => api.get<ControlFeedback[]>('/feedback').then(r => r.data),
+}
+
+export interface ControlFeedback {
+  id: number
+  project_id: number
+  project_name: string
+  question_id: number
+  fase: string
+  control_description: string
+  category: string
+  comment: string | null
+  created_at: string
 }
 
 export default api

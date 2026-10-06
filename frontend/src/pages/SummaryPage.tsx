@@ -37,7 +37,7 @@ export default function SummaryPage() {
   const gaps = questions.filter(q => q.pillar_active && q.answer === 'nao')
   // Unanswered items on active pillars
   const unanswered = questions.filter(q => q.pillar_active && q.answer === null)
-  // In-progress items: answered "On Going" — shown as warnings
+  // In-progress items: answered "On Going" - shown as warnings
   const ongoing = questions.filter(q => q.pillar_active && q.answer === 'em_curso')
 
   const fases = ['Requisitos e Planeamento', 'Design e Arquitetura', 'Implementação', 'Testes', 'Deployment e Operações']
@@ -119,7 +119,7 @@ export default function SummaryPage() {
                   <div className="space-y-2">
                     {items.map(q => (
                       <div key={q.id} className="flex items-start gap-3 bg-red-50 border border-red-100 rounded-lg p-3">
-                        <Badge className="bg-red-100 text-red-800 text-xs shrink-0">{q.dora_article}</Badge>
+                        <button onClick={() => navigate(`/projects/${projectId}/checklist?control=${q.id}`)} title="Abrir na checklist" className="shrink-0"><Badge className="bg-red-100 text-red-800 text-xs hover:underline cursor-pointer">{q.id}</Badge></button>
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-gray-800">{q.topic_title}</p>
                           <p className="text-sm text-gray-600"><LinkedText text={q.control_description} /></p>
@@ -137,7 +137,7 @@ export default function SummaryPage() {
                   <div className="space-y-2">
                     {ongoing.map(q => (
                       <div key={q.id} className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-lg p-3">
-                        <Badge className="bg-amber-100 text-amber-800 text-xs shrink-0">{q.dora_article}</Badge>
+                        <button onClick={() => navigate(`/projects/${projectId}/checklist?control=${q.id}`)} title="Abrir na checklist" className="shrink-0"><Badge className="bg-amber-100 text-amber-800 text-xs hover:underline cursor-pointer">{q.id}</Badge></button>
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-gray-800">{q.topic_title}</p>
                           <p className="text-sm text-gray-600"><LinkedText text={q.control_description} /></p>
@@ -155,7 +155,7 @@ export default function SummaryPage() {
                   <div className="space-y-2">
                     {unanswered.map(q => (
                       <div key={q.id} className="flex items-start gap-3 bg-yellow-50 border border-yellow-100 rounded-lg p-3">
-                        <Badge className="bg-yellow-100 text-yellow-800 text-xs shrink-0">{q.dora_article}</Badge>
+                        <button onClick={() => navigate(`/projects/${projectId}/checklist?control=${q.id}`)} title="Abrir na checklist" className="shrink-0"><Badge className="bg-yellow-100 text-yellow-800 text-xs hover:underline cursor-pointer">{q.id}</Badge></button>
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-gray-800">{q.topic_title}</p>
                           <p className="text-sm text-gray-600"><LinkedText text={q.control_description} /></p>

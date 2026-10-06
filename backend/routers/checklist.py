@@ -14,7 +14,8 @@ from schemas import (
     ChecklistSignatureOut,
     ChecklistSignRequest,
 )
-from models import ChecklistSignature
+from models import ChecklistSignature, ControlFeedback
+from schemas import ControlFeedbackSubmit, ControlFeedbackOut, ControlFeedbackListOut
 
 router = APIRouter(tags=["checklist"])
 
@@ -219,3 +220,36 @@ def sign_fase(project_id: int, req: ChecklistSignRequest, db: Session = Depends(
     db.commit()
     db.refresh(sig)
     return sig
+
+
+@router.post("/projects/{project_id}/checklist/feedback", response_model=ControlFeedbackOut)
+def submit_feedback(project_id: int, req: ControlFeedbackSubmit, db: Session = Depends(get_db)):
+    if not db.query(Project).filter_by(id=project_id).first():
+        raise HTTPException(status_code=404, detail="Project not found")
+    if not db.query(ChecklistQuestion).filter_by(id=req.question_id).first():
+        raise HTTPException(status_code=404, detail="Control not found")
+    fb = ControlFeedback(project_id=project_id, **req.model_dump())
+    db.add(fb)
+    db.commit()
+    db.refresh(fb)
+    return fb
+
+
+@router.get("/feedback", response_model=list[ControlFeedbackListOut])
+def list_feedback(db: Session = Depends(get_db)):
+    rows = (
+        db.query(ControlFeedback, Project.name, ChecklistQuestion)
+        .join(Project, Project.id == ControlFeedback.project_id)
+        .join(ChecklistQuestion, ChecklistQuestion.id == ControlFeedback.question_id)
+        .order_by(ControlFeedback.created_at.desc())
+        .all()
+    )
+    return [
+        ControlFeedbackListOut(
+            **ControlFeedbackOut.model_validate(fb).model_dump(),
+            project_name=name,
+            fase=q.fase,
+            control_description=q.control_description,
+        )
+        for fb, name, q in rows
+    ]
