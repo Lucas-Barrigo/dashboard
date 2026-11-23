@@ -46,23 +46,23 @@ export default function SummaryPage() {
     .filter(g => g.items.length > 0)
 
   return (
-    <div className="p-6 max-w-6xl mx-auto">
+    <div className="max-w-6xl mx-auto">
       {/* Header with back button */}
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-3xl font-bold">Resumo da Checklist</h1>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <h1 className="text-2xl md:text-3xl font-bold">Resumo da Framework</h1>
         <Button variant="secondary" onClick={() => navigate(`/projects/${projectId}/checklist`)}>
           ← Voltar ao Projeto
         </Button>
       </div>
 
       {/* Overall Stats */}
-      <Card className="p-6 mb-8">
-        <div className="flex items-center gap-8">
+      <Card className="p-4 md:p-6 mb-8">
+        <div className="flex flex-col sm:flex-row items-center gap-4 md:gap-8">
           <div className="text-center">
             <ScoreRing score={compliancePercent} size={96} />
             <p className="text-xs text-gray-500 mt-1 font-medium">Conformidade</p>
           </div>
-          <div className="grid grid-cols-5 gap-6 flex-1">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 md:gap-6 flex-1 w-full">
             <div>
               <p className="text-gray-600 text-sm">Total</p>
               <p className="text-3xl font-bold">{summary.total}</p>
@@ -174,7 +174,7 @@ export default function SummaryPage() {
       {/* By Pillar */}
       <div className="mb-8">
         <h2 className="text-xl font-semibold mb-4">Por Pilar</h2>
-        <div className="grid grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 md:gap-4">
           {summary.by_pillar.map(p => (
             <Card key={p.pillar} className="p-4 text-center">
               <p className="font-bold text-lg mb-2">{p.pillar}</p>

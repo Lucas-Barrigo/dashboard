@@ -94,9 +94,18 @@ export default function ChecklistPage() {
     setFeedbackSent(true)
   }
 
-  const handleAnswer = async (questionId: number, answer: 'sim' | 'nao' | 'nao_aplicavel' | 'em_curso') => {
+  const handleAnswer = async (questionId: number, answer: 'sim' | 'nao' | 'nao_aplicavel' | 'em_curso' | null) => {
     await checklistApi.submitAnswer(parseInt(projectId!), { question_id: questionId, answer })
     setQuestions(prev => prev.map(q => q.id === questionId ? { ...q, answer } : q))
+  }
+
+  // Responde Sim a todos os controlos da fase atual em pilares ativos
+  const handleAnswerAllSim = async () => {
+    const targets = questions.filter(q => q.fase === selectedFase && q.pillar_active)
+    if (!targets.length || !window.confirm(`Responder "Sim" a ${targets.length} controlos desta fase? Isto substitui as respostas existentes.`)) return
+    await Promise.all(targets.map(q => checklistApi.submitAnswer(parseInt(projectId!), { question_id: q.id, answer: 'sim' })))
+    const ids = new Set(targets.map(q => q.id))
+    setQuestions(prev => prev.map(q => ids.has(q.id) ? { ...q, answer: 'sim' } : q))
   }
 
   if (loading) return <Spinner />
@@ -126,17 +135,17 @@ export default function ChecklistPage() {
   }
 
   return (
-    <div className="p-6 max-w-6xl mx-auto">
-      <div className="flex justify-between items-start mb-6">
+    <div className="max-w-6xl mx-auto">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-6">
         <div>
-          <h1 className="text-3xl font-bold mb-2">Framework DSIF</h1>
+          <h1 className="text-2xl md:text-3xl font-bold mb-2">Framework DSIF</h1>
           {project?.qualification_signed_by && (
             <p className="text-sm text-gray-600">
               ✓ Qualificação assinada por <strong>{project.qualification_signed_by}</strong>
             </p>
           )}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button onClick={() => navigate(`/projects/${projectId}/qualification`)} variant="secondary" size="sm">
             Editar Qualificação
           </Button>
@@ -161,10 +170,11 @@ export default function ChecklistPage() {
         ))}
       </div>
 
-      <div className="flex justify-end gap-3 mb-6">
+      <div className="flex flex-wrap justify-end items-center gap-3 mb-6">
         {currentFaseSignature ? (
           <div className="text-sm text-green-700 mr-4">✓ Assinado por <strong>{currentFaseSignature.signed_by}</strong></div>
         ) : null}
+        <Button variant="secondary" onClick={handleAnswerAllSim} size="sm">Responder Sim a tudo</Button>
         <Button variant="secondary" onClick={handleSave} size="sm">Guardar</Button>
         <Button onClick={() => setShowSignModal(true)} className="bg-brand-600 text-gray-900" size="sm">Guardar e Assinar</Button>
       </div>
@@ -183,9 +193,9 @@ export default function ChecklistPage() {
 
             {pillarQs.map(q => (
               <Card key={q.id} className={`mb-2 px-4 py-2 ${!q.pillar_active ? 'opacity-60' : ''} ${highlightId === q.id ? 'ring-2 ring-brand-500' : ''}`}>
-                <div id={`q-${q.id}`} className="flex items-center justify-between gap-4">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-1">
+                <div id={`q-${q.id}`} className="flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-4">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
                       <Badge className="bg-gray-200 text-gray-800 text-xs">Controlo {q.id}</Badge>
                       {q.dora_article && (
                         <a href={doraUrl(`art_${q.dora_article}`)} target="_blank" rel="noreferrer" title="Abrir artigo no EUR-Lex">
@@ -206,7 +216,7 @@ export default function ChecklistPage() {
                     {expandedControl === q.id && <p className="text-sm text-gray-700 mt-2 bg-gray-50 p-2 rounded"><LinkedText text={q.question_text} /></p>}
                   </div>
 
-                  <div className="flex gap-2 shrink-0">
+                  <div className="flex flex-wrap gap-2 md:shrink-0">
                     <button
                       onClick={() => handleAnswer(q.id, 'sim')}
                       disabled={!q.pillar_active}
@@ -243,6 +253,15 @@ export default function ChecklistPage() {
                     >
                       On Going
                     </button>
+                    <button
+                      onClick={() => handleAnswer(q.id, null)}
+                      disabled={!q.pillar_active || q.answer === null}
+                      className={`px-3 py-1 rounded text-sm font-medium whitespace-nowrap bg-gray-100 text-gray-600 ${
+                        !q.pillar_active || q.answer === null ? 'cursor-not-allowed opacity-50' : 'hover:bg-gray-200'
+                      }`}
+                    >
+                      Limpar resposta
+                    </button>
                   </div>
                 </div>
               </Card>
@@ -252,7 +271,7 @@ export default function ChecklistPage() {
       })}
 
       {/* Bottom action bar - repeats save/sign at the end of the phase */}
-      <div className="flex justify-end items-center gap-3 mt-4 mb-8 border-t pt-6">
+      <div className="flex flex-wrap justify-end items-center gap-3 mt-4 mb-8 border-t pt-6">
         {currentFaseSignature ? (
           <div className="text-sm text-green-700 mr-4">✓ Assinado por <strong>{currentFaseSignature.signed_by}</strong></div>
         ) : null}

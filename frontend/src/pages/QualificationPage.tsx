@@ -60,9 +60,9 @@ export default function QualificationPage() {
   }))
 
   return (
-    <div className="p-6 max-w-4xl mx-auto">
+    <div className="max-w-4xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold mb-2">DORA Pillar Qualification</h1>
+        <h1 className="text-2xl md:text-3xl font-bold mb-2">DORA Pillar Qualification</h1>
         <p className="text-gray-600">Responda as 15 perguntas para ativar os pilares aplicáveis ao seu projeto</p>
         {project.qualification_signed_by && (
           <div className="mt-3 p-3 bg-green-50 border border-green-200 rounded-lg">
@@ -78,9 +78,9 @@ export default function QualificationPage() {
         <div key={group.pillar} className="mb-5">
           <h2 className="text-lg font-semibold mb-2 text-brand-800">{group.pillar}</h2>
           {group.questions.map(q => (
-            <Card key={q.question_key} className="mb-2 px-4 py-2 flex items-center justify-between gap-4">
+            <Card key={q.question_key} className="mb-2 px-4 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
               <p className="font-medium flex-1">{q.question_text}</p>
-              <div className="flex gap-2 shrink-0">
+              <div className="flex flex-wrap gap-2 sm:shrink-0">
                 <button
                   onClick={() => handleAnswer(q.question_key, true)}
                   className={`px-3 py-1 rounded text-sm font-medium transition-colors ${

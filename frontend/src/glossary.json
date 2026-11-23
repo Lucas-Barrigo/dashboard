@@ -1,0 +1,456 @@
+[
+  {
+    "term": "Qualificação",
+    "category": "A ferramenta",
+    "definition": "Perguntas Sim/Não por pilar, respondidas antes da checklist. Um pilar só fica ativo com pelo menos um Sim"
+  },
+  {
+    "term": "Controlo",
+    "category": "A ferramenta",
+    "definition": "A afirmação a que a equipa responde para cada obrigação do DORA"
+  },
+  {
+    "term": "Evidência",
+    "category": "A ferramenta",
+    "definition": "O que tem de existir ou ser guardado para provar que o controlo é cumprido"
+  },
+  {
+    "term": "Sim",
+    "category": "A ferramenta",
+    "definition": "O controlo é cumprido e a evidência existe"
+  },
+  {
+    "term": "Não",
+    "category": "A ferramenta",
+    "definition": "O controlo não é cumprido. Conta como lacuna"
+  },
+  {
+    "term": "N/A",
+    "category": "A ferramenta",
+    "definition": "O controlo não se aplica a este projeto"
+  },
+  {
+    "term": "On Going",
+    "category": "A ferramenta",
+    "definition": "O controlo está em curso, ainda sem evidência final"
+  },
+  {
+    "term": "Assinar",
+    "category": "A ferramenta",
+    "definition": "Registar quem validou a qualificação ou uma fase"
+  },
+  {
+    "term": "Art. X",
+    "category": "A ferramenta",
+    "definition": "O artigo do DORA de onde vem o controlo, com ligação ao EUR-Lex"
+  },
+  {
+    "term": "Feedback",
+    "category": "A ferramenta",
+    "definition": "Botão em cada controlo para assinalar um controlo confuso, que não se aplica, redundante ou com evidência difícil de obter"
+  },
+  {
+    "term": "SDCoE",
+    "category": "SDCoE e papéis",
+    "definition": "Security-DevOps Center of Excellence: o núcleo que coordena a framework. Tem seis papéis, e numa equipa pequena uma pessoa pode acumular papéis",
+    "aliases": [
+      "Security-DevOps Center of Excellence"
+    ]
+  },
+  {
+    "term": "DevSecOps Lead",
+    "category": "SDCoE e papéis",
+    "definition": "Implementação global e alinhamento com a liderança. Faz a ponte entre segurança e agilidade"
+  },
+  {
+    "term": "Security Architect",
+    "category": "SDCoE e papéis",
+    "definition": "Modelação de ameaças e validação dos controlos de arquitetura"
+  },
+  {
+    "term": "Compliance Officer",
+    "category": "SDCoE e papéis",
+    "definition": "Interpreta os requisitos do DORA, recolhe evidências e faz a ligação com auditores e reguladores"
+  },
+  {
+    "term": "Risk Manager",
+    "category": "SDCoE e papéis",
+    "definition": "Quantifica os riscos TIC e de fornecedores"
+  },
+  {
+    "term": "Representante de Desenvolvimento",
+    "category": "SDCoE e papéis",
+    "definition": "Garante que as práticas são viáveis para as equipas de desenvolvimento"
+  },
+  {
+    "term": "Representante de Operações",
+    "category": "SDCoE e papéis",
+    "definition": "Traz os requisitos de produção, monitorização e resposta a incidentes"
+  },
+  {
+    "term": "Matriz RACI",
+    "category": "Matriz RACI",
+    "definition": "Atribui a cada tarefa da framework um papel do SDCoE em quatro posições. No arranque do projeto, cada papel recebe um titular e a matriz é aprovada antes da fase de Design e Arquitetura",
+    "aliases": [
+      "matriz RACI",
+      "RACI"
+    ]
+  },
+  {
+    "term": "R (Responsible)",
+    "category": "Matriz RACI",
+    "definition": "Executa a tarefa",
+    "aliases": [
+      "Responsible"
+    ]
+  },
+  {
+    "term": "A (Accountable)",
+    "category": "Matriz RACI",
+    "definition": "Responde pelo resultado. Só há um por tarefa",
+    "aliases": [
+      "Accountable"
+    ]
+  },
+  {
+    "term": "C (Consulted)",
+    "category": "Matriz RACI",
+    "definition": "É ouvido antes da decisão",
+    "aliases": [
+      "Consulted"
+    ]
+  },
+  {
+    "term": "I (Informed)",
+    "category": "Matriz RACI",
+    "definition": "É informado depois",
+    "aliases": [
+      "Informed"
+    ]
+  },
+  {
+    "term": "Política de Security by Design",
+    "category": "Políticas",
+    "definition": "Modelação de ameaças com STRIDE na fase de Design, padrões de codificação segura baseados na OWASP e revisões de segurança obrigatórias antes de produção"
+  },
+  {
+    "term": "Política de Integração DevSecOps",
+    "category": "Políticas",
+    "definition": "Testes automáticos e análise de dependências no pipeline CI/CD. Falhas com CVSS igual ou superior a 7,0 bloqueiam o deployment. Security champions nas equipas"
+  },
+  {
+    "term": "Política de Conformidade DORA",
+    "category": "Políticas",
+    "definition": "Recolha automatizada de evidências, guardadas no mínimo 7 anos, audit trails completos, classificação de incidentes e avaliação anual de fornecedores críticos"
+  },
+  {
+    "term": "P1",
+    "category": "Pilares DORA",
+    "definition": "Gestão do risco TIC (artigos 5.º a 15.º)"
+  },
+  {
+    "term": "P2",
+    "category": "Pilares DORA",
+    "definition": "Gestão, classificação e reporte de incidentes TIC (artigos 17.º a 23.º)"
+  },
+  {
+    "term": "P3",
+    "category": "Pilares DORA",
+    "definition": "Testes de resiliência operacional digital (artigos 24.º a 27.º)"
+  },
+  {
+    "term": "P4",
+    "category": "Pilares DORA",
+    "definition": "Gestão do risco de terceiros TIC (artigos 28.º a 44.º)"
+  },
+  {
+    "term": "P5",
+    "category": "Pilares DORA",
+    "definition": "Partilha de informação sobre ciberameaças (artigos 45.º a 49.º)"
+  },
+  {
+    "term": "Governança",
+    "category": "Camadas DSIF",
+    "definition": "Papéis, responsabilidades e políticas"
+  },
+  {
+    "term": "Processos",
+    "category": "Camadas DSIF",
+    "definition": "Práticas de segurança em cada fase, gestão de riscos TIC e de incidentes"
+  },
+  {
+    "term": "Tecnologia",
+    "category": "Camadas DSIF",
+    "definition": "Automação no pipeline, testes de segurança e deteção"
+  },
+  {
+    "term": "Medição",
+    "category": "Camadas DSIF",
+    "definition": "Métricas que demonstram conformidade contínua"
+  },
+  {
+    "term": "ADR",
+    "category": "Siglas",
+    "definition": "Architecture Decision Record: registo de uma decisão de arquitetura e da sua justificação",
+    "aliases": [
+      "ADRs"
+    ]
+  },
+  {
+    "term": "API",
+    "category": "Siglas",
+    "definition": "Interface de programação entre sistemas",
+    "aliases": [
+      "APIs"
+    ]
+  },
+  {
+    "term": "BIA",
+    "category": "Siglas",
+    "definition": "Business Impact Analysis: análise do impacto no negócio de uma interrupção"
+  },
+  {
+    "term": "CI/CD",
+    "category": "Siglas",
+    "definition": "Integração e entrega contínuas: o pipeline que compila, testa e publica o código"
+  },
+  {
+    "term": "CIS",
+    "category": "Siglas",
+    "definition": "Center for Internet Security, autor de guias de configuração segura"
+  },
+  {
+    "term": "CMDB",
+    "category": "Siglas",
+    "definition": "Configuration Management Database: inventário dos ativos TIC e das suas dependências"
+  },
+  {
+    "term": "CREST",
+    "category": "Siglas",
+    "definition": "Organismo que certifica empresas e profissionais de testes de intrusão"
+  },
+  {
+    "term": "CVE",
+    "category": "Siglas",
+    "definition": "Identificador público de uma vulnerabilidade conhecida",
+    "aliases": [
+      "CVEs"
+    ]
+  },
+  {
+    "term": "CVSS",
+    "category": "Siglas",
+    "definition": "Common Vulnerability Scoring System: pontuação de 0 a 10 da gravidade de uma vulnerabilidade"
+  },
+  {
+    "term": "DAST",
+    "category": "Siglas",
+    "definition": "Dynamic Application Security Testing: testes de segurança à aplicação em execução"
+  },
+  {
+    "term": "DevSecOps",
+    "category": "Siglas",
+    "definition": "Integração da segurança nas práticas de desenvolvimento e operações, de forma contínua e automatizada ao longo de todo o ciclo de vida"
+  },
+  {
+    "term": "DSIF",
+    "category": "Siglas",
+    "definition": "A framework de integração DevSecOps em que esta ferramenta se baseia, organizada em quatro camadas: Governança, Processos, Tecnologia e Medição"
+  },
+  {
+    "term": "ESAs",
+    "category": "Siglas",
+    "definition": "Autoridades Europeias de Supervisão (EBA, EIOPA e ESMA)",
+    "aliases": [
+      "ESA"
+    ]
+  },
+  {
+    "term": "IaC",
+    "category": "Siglas",
+    "definition": "Infrastructure as Code: infraestrutura definida em ficheiros de código, versionados e aplicados de forma automática"
+  },
+  {
+    "term": "IDE",
+    "category": "Siglas",
+    "definition": "Ambiente de desenvolvimento onde se escreve o código",
+    "aliases": [
+      "IDEs"
+    ]
+  },
+  {
+    "term": "IDS/IPS",
+    "category": "Siglas",
+    "definition": "Sistemas de deteção e de prevenção de intrusões",
+    "aliases": [
+      "IDS",
+      "IPS"
+    ]
+  },
+  {
+    "term": "IoC",
+    "category": "Siglas",
+    "definition": "Indicators of Compromise: sinais técnicos, como endereços IP, domínios ou hashes de ficheiros, de que um sistema foi comprometido",
+    "aliases": [
+      "IoCs"
+    ]
+  },
+  {
+    "term": "MTTD",
+    "category": "Siglas",
+    "definition": "Mean Time To Detect: tempo médio até detetar um incidente"
+  },
+  {
+    "term": "MTTR",
+    "category": "Siglas",
+    "definition": "Mean Time To Remediate: tempo médio até corrigir uma vulnerabilidade"
+  },
+  {
+    "term": "OSCP",
+    "category": "Siglas",
+    "definition": "Certificação profissional em testes de intrusão"
+  },
+  {
+    "term": "OWASP",
+    "category": "Siglas",
+    "definition": "Comunidade que publica padrões e listas de riscos de segurança em aplicações"
+  },
+  {
+    "term": "RBAC",
+    "category": "Siglas",
+    "definition": "Controlo de acessos baseado em papéis"
+  },
+  {
+    "term": "RPO",
+    "category": "Siglas",
+    "definition": "Recovery Point Objective: perda máxima de dados aceitável, medida em tempo"
+  },
+  {
+    "term": "RTO",
+    "category": "Siglas",
+    "definition": "Recovery Time Objective: tempo máximo aceitável para repor o serviço",
+    "aliases": [
+      "RTO/RPO"
+    ]
+  },
+  {
+    "term": "SAST",
+    "category": "Siglas",
+    "definition": "Static Application Security Testing: análise de segurança ao código-fonte"
+  },
+  {
+    "term": "SBOM",
+    "category": "Siglas",
+    "definition": "Software Bill of Materials: lista dos componentes e dependências de um software",
+    "aliases": [
+      "SBOMs"
+    ]
+  },
+  {
+    "term": "SCA",
+    "category": "Siglas",
+    "definition": "Software Composition Analysis: análise das vulnerabilidades nas dependências de terceiros"
+  },
+  {
+    "term": "SIEM",
+    "category": "Siglas",
+    "definition": "Plataforma que recolhe e correlaciona registos de segurança para detetar incidentes"
+  },
+  {
+    "term": "SOAR",
+    "category": "Siglas",
+    "definition": "Plataforma que automatiza a resposta a incidentes de segurança"
+  },
+  {
+    "term": "SPDX",
+    "category": "Siglas",
+    "definition": "Formato normalizado para descrever um SBOM"
+  },
+  {
+    "term": "STIX/TAXII",
+    "category": "Siglas",
+    "definition": "Formato e protocolo para partilhar informação sobre ameaças",
+    "aliases": [
+      "STIX",
+      "TAXII"
+    ]
+  },
+  {
+    "term": "STRIDE",
+    "category": "Siglas",
+    "definition": "Método de modelação de ameaças: falsificação de identidade, adulteração, repúdio, divulgação de informação, negação de serviço e elevação de privilégios"
+  },
+  {
+    "term": "TIC",
+    "category": "Siglas",
+    "definition": "Tecnologias de informação e comunicação",
+    "aliases": [
+      "ICT"
+    ]
+  },
+  {
+    "term": "TLPT",
+    "category": "Siglas",
+    "definition": "Threat-Led Penetration Testing: testes de intrusão avançados baseados em ameaças reais, exigidos só às entidades identificadas pelas autoridades"
+  },
+  {
+    "term": "TTPs",
+    "category": "Siglas",
+    "definition": "Táticas, técnicas e procedimentos usados por atacantes",
+    "aliases": [
+      "TTP"
+    ]
+  },
+  {
+    "term": "Audit trail",
+    "category": "Outros termos",
+    "definition": "Registo cronológico e inalterável de quem fez o quê e quando, usado como prova em auditorias",
+    "aliases": [
+      "audit trails",
+      "audit trail",
+      "Audit trails"
+    ]
+  },
+  {
+    "term": "Exit strategy",
+    "category": "Outros termos",
+    "definition": "Plano para sair de um fornecedor TIC ou o substituir sem interromper o serviço, exigido pelo DORA para funções críticas ou importantes",
+    "aliases": [
+      "exit strategy"
+    ]
+  },
+  {
+    "term": "Failover",
+    "category": "Outros termos",
+    "definition": "Passagem automática do serviço para um sistema de reserva quando o principal falha",
+    "aliases": [
+      "failover"
+    ]
+  },
+  {
+    "term": "Função crítica ou importante",
+    "category": "Outros termos",
+    "definition": "Função cuja interrupção prejudicaria de forma grave o desempenho financeiro, a continuidade do negócio ou o cumprimento das obrigações regulatórias da entidade",
+    "aliases": [
+      "função crítica ou importante",
+      "funções críticas ou importantes"
+    ]
+  },
+  {
+    "term": "Registo de informação",
+    "category": "Outros termos",
+    "definition": "Registo, exigido pelo DORA, de todos os acordos contratuais com fornecedores TIC, a entregar às autoridades quando pedido",
+    "aliases": [
+      "registo de informação"
+    ]
+  },
+  {
+    "term": "Security champions",
+    "category": "Outros termos",
+    "definition": "Elementos das equipas de desenvolvimento com formação extra em segurança, que promovem boas práticas e fazem a ponte com a equipa de segurança",
+    "aliases": [
+      "security champions",
+      "security champion"
+    ]
+  }
+]

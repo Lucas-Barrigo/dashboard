@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
-import { useState } from 'react'
-import { LayoutDashboard, ChevronRight, BookOpen, MessageSquare, BookA } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { LayoutDashboard, ChevronRight, BookOpen, MessageSquare, BookA, Menu, X } from 'lucide-react'
 import { useGlossary } from './Glossary'
 
 // EUR-Lex anchors: #tit_1 (start), #art_N (article N)
@@ -10,14 +10,34 @@ export const doraUrl = (anchor = 'tit_1') =>
 export default function Layout({ children }: { children: React.ReactNode }) {
   const loc = useLocation()
   const openGlossary = useGlossary()
+  const [open, setOpen] = useState(false)
+  useEffect(() => setOpen(false), [loc.pathname])
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      {/* Sidebar */}
-      <aside className="w-56 bg-white border-r border-gray-200 flex flex-col shrink-0">
-        <div className="px-5 py-5 border-b border-gray-100">
-          <p className="text-xs font-semibold text-brand-800 uppercase tracking-widest">DORA</p>
-          <h1 className="text-sm font-bold text-gray-900 leading-tight">Compliance Framework</h1>
+    <div className="min-h-screen bg-gray-50 md:flex">
+      {/* Mobile top bar */}
+      <header className="md:hidden sticky top-0 z-30 flex items-center gap-3 bg-white border-b border-gray-200 px-4 py-3">
+        <button type="button" onClick={() => setOpen(true)} aria-label="Abrir menu" className="p-1 -ml-1 text-gray-700">
+          <Menu size={22} />
+        </button>
+        <span className="text-sm font-bold text-gray-900">DORA Compliance Framework</span>
+      </header>
+      {open && <div className="md:hidden fixed inset-0 z-40 bg-black/40" onClick={() => setOpen(false)} />}
+
+      {/* Sidebar: drawer on mobile, static on md+ */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 w-64 overflow-y-auto transition-transform md:static md:z-auto md:w-56 md:translate-x-0 md:overflow-visible bg-white border-r border-gray-200 flex flex-col shrink-0 ${
+          open ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <div className="px-5 py-5 border-b border-gray-100 flex items-start justify-between">
+          <div>
+            <p className="text-xs font-semibold text-brand-800 uppercase tracking-widest">DORA</p>
+            <h1 className="text-sm font-bold text-gray-900 leading-tight">Compliance Framework</h1>
+          </div>
+          <button type="button" onClick={() => setOpen(false)} aria-label="Fechar menu" className="md:hidden text-gray-500">
+            <X size={20} />
+          </button>
         </div>
         <nav className="flex-1 p-3 space-y-0.5">
           <NavLink to="/" icon={<LayoutDashboard size={15} />} active={loc.pathname === '/'}>
@@ -41,7 +61,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Content */}
       <main className="flex-1 flex flex-col min-w-0">
-        <div className="flex-1 p-6 overflow-y-auto">{children}</div>
+        <div className="flex-1 p-4 md:p-6 overflow-y-auto">{children}</div>
       </main>
     </div>
   )
