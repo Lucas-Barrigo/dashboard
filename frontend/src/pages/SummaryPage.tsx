@@ -29,7 +29,7 @@ export default function SummaryPage() {
   if (!summary) return <div>Erro ao carregar summary</div>
 
   const overallPercent = summary.total > 0 ? Math.round((summary.answered / summary.total) * 100) : 0
-  // Conformidade = controlos conformes (Sim) sobre os aplicáveis (Sim + Não + On Going); N/A excluído
+  // Conformidade = controlos conformes (Sim) sobre os aplicáveis (Sim + Não + Ongoing); N/A excluído
   const applicable = summary.sim + summary.nao + summary.em_curso
   const compliancePercent = applicable > 0 ? Math.round((summary.sim / applicable) * 100) : 0
 
@@ -37,7 +37,7 @@ export default function SummaryPage() {
   const gaps = questions.filter(q => q.pillar_active && q.answer === 'nao')
   // Unanswered items on active pillars
   const unanswered = questions.filter(q => q.pillar_active && q.answer === null)
-  // In-progress items: answered "On Going" - shown as warnings
+  // In-progress items: answered "Ongoing" - shown as warnings
   const ongoing = questions.filter(q => q.pillar_active && q.answer === 'em_curso')
 
   const fases = ['Requisitos e Planeamento', 'Design e Arquitetura', 'Implementação', 'Testes', 'Deployment e Operações']
@@ -81,7 +81,7 @@ export default function SummaryPage() {
               <p className="text-3xl font-bold text-red-600">{summary.nao}</p>
             </div>
             <div>
-              <p className="text-gray-600 text-sm">On Going</p>
+              <p className="text-gray-600 text-sm">Ongoing</p>
               <p className="text-3xl font-bold text-amber-500">{summary.em_curso}</p>
             </div>
           </div>
@@ -103,7 +103,7 @@ export default function SummaryPage() {
                 </h2>
                 <p className="text-sm text-gray-500">
                   Respostas "Não" em pilares ativos
-                  {ongoing.length > 0 && ` · ${ongoing.length} on going`}
+                  {ongoing.length > 0 && ` · ${ongoing.length} ongoing`}
                   {unanswered.length > 0 && ` · ${unanswered.length} por responder`}
                 </p>
               </div>
@@ -133,7 +133,7 @@ export default function SummaryPage() {
 
               {ongoing.length > 0 && (
                 <div>
-                  <h3 className="text-sm font-semibold text-amber-700 mb-2">On Going</h3>
+                  <h3 className="text-sm font-semibold text-amber-700 mb-2">Ongoing</h3>
                   <div className="space-y-2">
                     {ongoing.map(q => (
                       <div key={q.id} className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-lg p-3">
@@ -182,7 +182,7 @@ export default function SummaryPage() {
                 {p.answered} / {p.total}
               </p>
               <p className="text-xs text-gray-500 mt-1">
-                Sim: {p.sim} | Não: {p.nao} | N/A: {p.nao_aplicavel} | On Going: {p.em_curso}
+                Sim: {p.sim} | Não: {p.nao} | N/A: {p.nao_aplicavel} | Ongoing: {p.em_curso}
               </p>
             </Card>
           ))}
@@ -200,7 +200,7 @@ export default function SummaryPage() {
                 <div className="flex justify-between items-center">
                   <p className="font-medium">{f.fase}</p>
                   <p className="text-sm text-gray-600">
-                    {f.answered} / {f.total} ({pct}%){f.nao > 0 && <span className="text-red-600 ml-2">· {f.nao} em falta</span>}{f.em_curso > 0 && <span className="text-amber-600 ml-2">· {f.em_curso} on going</span>}
+                    {f.answered} / {f.total} ({pct}%){f.nao > 0 && <span className="text-red-600 ml-2">· {f.nao} em falta</span>}{f.em_curso > 0 && <span className="text-amber-600 ml-2">· {f.em_curso} ongoing</span>}
                   </p>
                 </div>
                 <div className="h-2 bg-gray-200 rounded mt-2 overflow-hidden">

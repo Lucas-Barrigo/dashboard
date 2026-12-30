@@ -251,7 +251,7 @@ export default function ChecklistPage() {
                         q.answer === 'em_curso' ? 'bg-amber-500 text-white' : 'bg-gray-200'
                       } ${!q.pillar_active ? 'cursor-not-allowed opacity-50' : ''}`}
                     >
-                      On Going
+                      Ongoing
                     </button>
                     <button
                       onClick={() => handleAnswer(q.id, null)}
